@@ -1,0 +1,14 @@
+<?xml version="1.0" standalone="yes"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>AutoMusicVolume</title>
+        <item>
+            <title>1.0.0</title>
+            <pubDate>Wed, 16 Dec 2026 10:11:29 -0300</pubDate>
+            <sparkle:version>1</sparkle:version>
+            <sparkle:shortVersionString>1.0.0</sparkle:shortVersionString>
+            <sparkle:minimumSystemVersion>14.2</sparkle:minimumSystemVersion>
+            <enclosure url="https://github.com/fminoru/AutoMusicVolume-releases/releases/download/v1.0.0/AutoMusicVolume-1.0.0.zip" length="3748974" type="application/octet-stream" sparkle:edSignature="flD6vKMTtDlzQkvymrzRp2pLRiNwil9wX59+BqUGDfOoea4Ws4heveVwu8oBu87THzQt28UNv2Yx7TvTBT8aBw=="/>
+        </item>
+    </channel>
+</rss>

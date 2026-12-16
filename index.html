@@ -1,0 +1,344 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>AutoMusicVolume — Pause &amp; Fade Mac Music Automatically When Videos Play</title>
+  <meta name="description" content="A native macOS menu bar utility that smoothly fades out and pauses Apple Music or Spotify when videos play, then resumes when they stop. Zero virtual audio drivers.">
+  <meta property="og:title" content="AutoMusicVolume for macOS">
+  <meta property="og:description" content="Smoothly fade &amp; pause Apple Music or Spotify when videos play — with zero virtual audio drivers.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/icon-256.png">
+  <link rel="icon" type="image/png" href="assets/favicon.png">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top">
+        <img src="assets/icon-256.png" alt="" width="32" height="32" class="brand-icon">
+        <span>AutoMusicVolume</span>
+      </a>
+
+      <nav class="site-nav" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#compare">Why Native</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <a class="btn btn-sm btn-primary" data-download-link href="#pricing">Download Trial</a>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="eyebrow">Native macOS 14.2+ · Apple Silicon &amp; Intel · Zero Virtual Audio Drivers</p>
+          <h1>Your music fades out when videos play — and blooms back when they stop.</h1>
+          <p class="lead">
+            AutoMusicVolume sits quietly in your menu bar and smoothly fades <strong>Apple Music</strong>,
+            <strong>Spotify</strong>, <strong>Swinsian</strong>, or <strong>Doppler</strong> whenever YouTube,
+            meetings, or any video starts playing. No virtual audio devices. No AirPods glitches.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-lg btn-primary" data-download-link href="#pricing">
+              Download 14-Day Free Trial
+            </a>
+            <a class="btn btn-lg btn-secondary" data-checkout-link href="#pricing">
+              Buy Once · <span data-price>$9</span>
+            </a>
+          </div>
+          <p class="hero-meta">
+            Version <span data-version>1.0.0</span> · Universal Binary · Apple Notarized · No credit card for trial
+          </p>
+        </div>
+
+        <!-- Interactive Live Demo Widget -->
+        <div class="demo-card" aria-labelledby="demo-title">
+          <div class="demo-header">
+            <div class="demo-title-group">
+              <span class="status-dot" id="demo-dot" aria-hidden="true"></span>
+              <div>
+                <h2 id="demo-title">Try the Fade Live</h2>
+                <p id="demo-status" class="demo-status">Click "Start Music" to hear it in your browser</p>
+              </div>
+            </div>
+            <div class="mode-switch" role="group" aria-label="Rule mode">
+              <button type="button" class="mode-btn is-active" data-mode="pause" aria-pressed="true">Fade &amp; Pause</button>
+              <button type="button" class="mode-btn" data-mode="duck" aria-pressed="false">Duck 20%</button>
+            </div>
+          </div>
+
+          <div class="meter-stack">
+            <div class="meter-row">
+              <div class="meter-label">
+                <span>Spotify / Apple Music</span>
+                <span id="music-vol-label" class="mono">80%</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div id="music-bar" class="meter-fill meter-music" style="width: 80%"></div>
+              </div>
+            </div>
+
+            <div class="meter-row">
+              <div class="meter-label">
+                <span>Browser Video (YouTube)</span>
+                <span id="video-state-label" class="mono">Paused</span>
+              </div>
+              <div class="meter-track" aria-hidden="true">
+                <div id="video-bar" class="meter-fill meter-video" style="width: 0%"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="demo-controls">
+            <button type="button" id="toggle-music-btn" class="btn btn-secondary">Start Music</button>
+            <button type="button" id="toggle-video-btn" class="btn btn-primary" disabled>Play YouTube Clip</button>
+          </div>
+          <p class="demo-footnote">
+            Uses the same perceptual fade-out <code>(1−p)¹·⁶</code> &amp; bloom <code>p¹·³⁵</code> curves as the macOS app.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Features -->
+    <section id="features" class="section">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Built like a first-party macOS utility</h2>
+          <p>Thoughtful defaults out of the box, with surgical control when you want it.</p>
+        </div>
+
+        <div class="feature-grid">
+          <article class="feature-card">
+            <h3>Per-App Pause, Duck, or Ignore</h3>
+            <p>
+              Pause music for YouTube and Netflix, gently <strong>duck to 20%</strong> for Discord or Slack calls,
+              or ignore games and IDE sounds in one click from the menu bar.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>App-Level Volume Fading</h3>
+            <p>
+              Controls Spotify &amp; Apple Music's internal volume — never your macOS system volume — so your
+              video plays at normal loudness while your music smoothly gets out of the way.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Optional Audio-Level Precision</h3>
+            <p>
+              Starts with zero recording permissions. Toggle on <strong>Precision Mode</strong> (CoreAudio Process Tap)
+              to measure live dBFS levels and ignore muted browser tabs or silent streams.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Respects Manual Overrides</h3>
+            <p>
+              Hit Play manually during a video? AutoMusicVolume immediately restores your saved volume and
+              backs off until that video finishes — never fighting you.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Sleep, Timeout &amp; Crash Safe</h3>
+            <p>
+              Cancels auto-resume on Mac sleep, screen lock, or after long meetings (default 30 min) — and persists
+              your pre-fade volume so Spotify is never left muted at 0%.
+            </p>
+          </article>
+
+          <article class="feature-card">
+            <h3>Quick Snooze &amp; Global Shortcut</h3>
+            <p>
+              Press <kbd>⌃</kbd><kbd>⌥</kbd><kbd>M</kbd> anywhere to toggle monitoring (zero Accessibility permissions
+              needed), or snooze for 30 min, 1 hour, or until tomorrow morning.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why Native Comparison Table -->
+    <section id="compare" class="section section-alt">
+      <div class="container">
+        <div class="section-heading">
+          <h2>Why zero virtual audio drivers matters</h2>
+          <p>
+            Older macOS auto-pause tools hijack your audio output with a virtual driver. AutoMusicVolume uses
+            modern macOS 14.2+ CoreAudio Process APIs natively.
+          </p>
+        </div>
+
+        <div tabindex="0" role="region" aria-labelledby="compare-caption" class="table-wrapper">
+          <table class="compare-table">
+            <caption id="compare-caption" class="sr-only">
+              Comparison between AutoMusicVolume and virtual audio driver tools
+            </caption>
+            <thead>
+              <tr>
+                <th scope="col">Capability</th>
+                <th scope="col">AutoMusicVolume</th>
+                <th scope="col">Virtual Audio Driver Tools</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">AirPods &amp; Spatial Audio switching</th>
+                <td><span class="badge-yes">Works natively</span></td>
+                <td><span class="badge-no">Often hijacked or broken</span></td>
+              </tr>
+              <tr>
+                <th scope="row">HDMI / DisplayPort volume keys</th>
+                <td><span class="badge-yes">Untouched</span></td>
+                <td><span class="badge-no">Frequently disabled</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Kernel / HAL driver installation</th>
+                <td><span class="badge-yes">None — single .app</span></td>
+                <td><span class="badge-no">Requires system HAL plugin</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Smooth perceptual fade-out &amp; bloom</th>
+                <td><span class="badge-yes">Per-app volume curves</span></td>
+                <td><span class="badge-warn">Abrupt pause / cut</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Per-app Pause vs. Duck rules</th>
+                <td><span class="badge-yes">Built-in per app</span></td>
+                <td><span class="badge-no">All-or-nothing</span></td>
+              </tr>
+              <tr>
+                <th scope="row">Wake-from-sleep reliability</th>
+                <td><span class="badge-yes">Zero audio routing glitches</span></td>
+                <td><span class="badge-warn">Can drop output device</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- Pricing -->
+    <section id="pricing" class="section">
+      <div class="container pricing-wrap">
+        <div class="pricing-card">
+          <p class="pricing-badge">No Subscription · Pay Once</p>
+          <h2>AutoMusicVolume v1</h2>
+          <p class="price-row">
+            <span class="price-amount" data-price>$9</span>
+            <span class="price-unit">USD · one-time</span>
+          </p>
+          <p class="pricing-sub">Try every feature free for 14 days. No credit card required.</p>
+
+          <ul class="pricing-list">
+            <li>Lifetime license for all v1.x updates (via Sparkle)</li>
+            <li>Activate on up to 3 Macs (easy self-service transfer)</li>
+            <li>Apple Music, Spotify, Swinsian, Doppler &amp; optional VLC</li>
+            <li>Per-app Pause, Duck, and Ignore rules + Precision Mode</li>
+            <li>Universal Binary (Apple Silicon &amp; Intel), Apple Notarized</li>
+          </ul>
+
+          <div class="pricing-actions">
+            <a class="btn btn-lg btn-primary" data-download-link href="#">Download 14-Day Free Trial</a>
+            <a class="btn btn-lg btn-secondary" data-checkout-link href="#">Buy License Key</a>
+          </div>
+          <p class="pricing-note">
+            Checkout &amp; global tax invoicing securely handled by Gumroad. Works offline with 14-day grace.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="section section-alt">
+      <div class="container faq-container">
+        <section class="accordion" aria-labelledby="faq-heading">
+          <h2 id="faq-heading">Frequently Asked Questions</h2>
+
+          <details>
+            <summary>Which macOS versions and music apps are supported?</summary>
+            <div class="faq-body">
+              <p>
+                AutoMusicVolume requires <strong>macOS 14.2 (Sonoma) or newer</strong> and runs natively on both
+                Apple Silicon and Intel Macs. It controls <strong>Apple Music</strong>, <strong>Spotify</strong>,
+                <strong>Swinsian</strong>, <strong>Doppler</strong>, and optionally <strong>VLC</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Does it work with Chrome, Safari, Arc, Firefox, Zoom, and QuickTime?</summary>
+            <div class="faq-body">
+              <p>
+                Yes — without any browser extension. AutoMusicVolume monitors audio directly at the macOS CoreAudio
+                process level and automatically resolves browser helpers (like <em>Google Chrome Helper</em> or
+                <em>WebKit.GPU</em>) back to their real app name and icon.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What macOS permissions does it ask for?</summary>
+            <div class="faq-body">
+              <p>
+                By default, only <strong>Automation</strong> access for your music player (to read playback state,
+                fade volume, and pause/resume). No Screen Recording, Microphone, or Accessibility permission is needed.
+                If you opt into <strong>Audio-Level Precision Mode</strong> to ignore muted browser tabs, macOS will ask
+                once for <strong>System Audio Recording</strong> permission.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>What if I manually press Play on Spotify while a video is playing?</summary>
+            <div class="faq-body">
+              <p>
+                AutoMusicVolume immediately detects your manual resume, restores your saved original volume so you
+                can hear your music right away, and backs off until that video ends.
+              </p>
+            </div>
+          </details>
+
+          <details>
+            <summary>Can I move my license to a new Mac later?</summary>
+            <div class="faq-body">
+              <p>
+                Yes. Each license activates on up to 3 Macs, and you can click <strong>Deactivate Mac</strong>
+                inside <em>Settings → License</em> at any time to free up a slot instantly.
+              </p>
+            </div>
+          </details>
+        </section>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="assets/icon-256.png" alt="" width="22" height="22">
+        <span>AutoMusicVolume</span>
+      </div>
+      <div class="footer-links">
+        <a data-support-link href="https://github.com">Support &amp; Feedback</a>
+        <a data-repo-link href="https://github.com">Changelog</a>
+        <a href="#pricing">Download</a>
+      </div>
+      <p class="footer-copy">© 2026 AutoMusicVolume. Native SwiftUI for macOS.</p>
+    </div>
+  </footer>
+
+  <script src="app.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+{
+  "appName": "AutoMusicVolume",
+  "latestVersion": "1.0.0",
+  "priceLabel": "$9",
+  "trialDays": 14,
+  "downloadUrl": "https://github.com/fminoru/AutoMusicVolume-releases/releases/download/v1.0.0/AutoMusicVolume-1.0.0.dmg",
+  "checkoutUrl": "https://fminoru.gumroad.com/l/automusicvolume",
+  "githubRepoUrl": "https://github.com/fminoru/AutoMusicVolume-releases",
+  "supportUrl": "https://github.com/fminoru/AutoMusicVolume-releases/issues"
+}
